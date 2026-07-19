@@ -181,3 +181,8 @@ throughout, in roughly this division of labor:
   filename mismatch, and a `trackBy` function losing its `this` binding —
   were diagnosed with Claude's help after providing console errors and a
   screenshot of the running app.
+  
+## Demo Video
+
+Watch the application demo here:
+https://drive.google.com/file/d/1wxJurgNhHpHtemDG_OWgSZHz_4rhbnwC/view?usp=sharing
