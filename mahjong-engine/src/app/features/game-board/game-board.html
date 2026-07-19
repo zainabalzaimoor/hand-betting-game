@@ -1,0 +1,69 @@
+<section class="game-board" *ngIf="gameState.currentHand() as hand">
+  <header class="scoreboard">
+    <div class="stat">
+      <span class="label">Draw</span>
+      <span class="figure">{{ gameState.drawPileCount() }}</span>
+    </div>
+    <div class="stat">
+      <span class="label">Discard</span>
+      <span class="figure">{{ gameState.discardPileCount() }}</span>
+    </div>
+    <div class="stat score">
+      <span class="label">Score</span>
+      <span class="figure">{{ gameState.score() }}</span>
+    </div>
+  </header>
+
+  <div class="table">
+    <p class="hand-total">Total <span>{{ getTotal(hand) }}</span></p>
+
+    <!-- Immediate feedback on the bet that led to THIS hand.
+         hand.guess/hand.result are undefined only for the very first hand
+         of the game, before any bet has been placed. -->
+    <p class="round-feedback" *ngIf="hand.guess">
+      You called <strong>{{ hand.guess }}</strong> —
+      <span [class.win]="hand.result === 'win'" [class.lose]="hand.result === 'lose'">
+        {{ hand.result === 'win' ? 'You won!' : 'You lost.' }}
+      </span>
+    </p>
+
+    <div class="tiles">
+      <div
+        *ngFor="let tile of hand.tiles; trackBy: trackByTileId"
+        class="tile"
+        [class.tile--dragon]="tile.category === TileCategory.Dragon"
+        [class.tile--wind]="tile.category === TileCategory.Wind"
+      >
+        <span class="tile-face">{{ getTileFace(tile) }}</span>
+        <span class="tile-value">{{ tile.value }}</span>
+      </div>
+    </div>
+
+    <div class="bet-controls">
+      <button type="button" class="chip chip--up" (click)="bet('higher')">
+        <span class="arrow">▲</span> Higher
+      </button>
+      <button type="button" class="chip chip--down" (click)="bet('lower')">
+        <span class="arrow">▼</span> Lower
+      </button>
+    </div>
+  </div>
+
+  <div class="history" *ngIf="gameState.history().length > 1">
+    <h3>Previous Hands</h3>
+    <div class="ticker">
+      <div
+        *ngFor="let pastHand of gameState.history()"
+        class="ticker-item"
+        [class.ticker-item--win]="pastHand.result === 'win'"
+        [class.ticker-item--lose]="pastHand.result === 'lose'"
+      >
+        <span class="ticker-total">{{ getTotal(pastHand) }}</span>
+        <span class="ticker-guess" *ngIf="pastHand.guess">Bet {{ pastHand.guess }}</span>
+        <span class="ticker-result" *ngIf="pastHand.result">{{ pastHand.result === 'win' ? 'Won' : 'Lost' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="exit-link" (click)="exitToMenu()">Leave the Table</button>
+</section>

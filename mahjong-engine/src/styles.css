@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #16241d;
+  --bg-elevated: #1e2f26;
+  --border: #33463a;
+
+  --text: #ede6d3;
+  --text-soft: rgba(237, 230, 211, 0.6);
+
+  --accent: #c9a227;
+
+  --tile-bg: #f5efdd;
+  --tile-ink: #1b1b18;
+  --tile-ink-soft: rgba(27, 27, 24, 0.55);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

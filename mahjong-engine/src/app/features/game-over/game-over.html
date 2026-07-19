@@ -1,0 +1,14 @@
+<section class="game-over">
+  <span class="eyebrow">THE TABLE HAS CLOSED</span>
+  <h1>Game Over</h1>
+
+  <div class="final-score">
+    <span class="label">Final Score</span>
+    <span class="value">{{ finalScore }}</span>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="chip chip--gold" (click)="playAgain()">Play Again</button>
+    <button type="button" class="chip chip--ghost" (click)="backToMenu()">Back to Menu</button>
+  </div>
+</section>

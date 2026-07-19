@@ -1,0 +1,28 @@
+<section class="landing">
+  <div class="hero">
+    <span class="eyebrow">A GAME OF NERVE AND SCALE</span>
+    <h1>Mahjong Hi-Lo</h1>
+    <p class="tagline">
+      Call the next hand higher or lower. Every dragon and wind you touch
+      grows stronger in victory — and weaker in defeat. Push one too far,
+      and the table closes.
+    </p>
+    <button type="button" class="cta" (click)="startGame()">
+      <span>Take a Seat</span>
+    </button>
+  </div>
+
+  <div class="leaderboard">
+    <h2>Top 5 Scores</h2>
+    <ol *ngIf="topScores.length; else noScores">
+      <li *ngFor="let score of topScores; let i = index">
+        <span class="rank">{{ i + 1 }}</span>
+        <span class="rule"></span>
+        <span class="value">{{ score }}</span>
+      </li>
+    </ol>
+    <ng-template #noScores>
+      <p class="empty-state">The table is empty. Be the first name on the board.</p>
+    </ng-template>
+  </div>
+</section>
